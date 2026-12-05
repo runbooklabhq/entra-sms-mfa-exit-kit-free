@@ -1,5 +1,12 @@
 # Changelog: Entra SMS MFA Exit Kit
 
+## 1.1.1 (2026-12-05)
+- Correction: Microsoft Learn now says passkey (FIDO2) registration and sign-in are generally available for internal guest users; passkey support for external (B2B) users is planned for Q1 of calendar year 2027 (FAQ). 1.1 said guests could not register passkeys and that support was planned by the end of 2026.
+- SM03 impact: internal guests can register passkeys; external (B2B) users cannot yet.
+- SM04 impact: internal guests whose credentials are managed in your tenant are prompted only if the campaign includes them and they are enabled for Passkey (FIDO2).
+- SM07 (Complete): internal guests can now move to passkeys (add them to the SMS-Voice-Exit group); re-check the external (B2B) status in Q1 2027.
+- Retirement dates unchanged: 1 February 2027 (internal guests included) and 1 July 2027 (Global Administrators with an active role and external users).
+
 ## 1.1 (2026-11-16)
 - Every control now has impact (who notices, what breaks), rollback and the Microsoft Learn pages it was checked against, read on 16 Nov 2026; the guide and the Jira import show them.
 - Dates: both retirement dates are now cited to Microsoft Learn ('Passkeys by default and retirement of Microsoft-provided SMS and voice authentication') and message center post MC1426371, which state both. New from Microsoft's FAQ: the 1 July 2027 date applies only while the Global Administrator role is active; users only eligible for it (for example in PIM) follow 1 February 2027; as before, all other admin roles follow 1 February 2027 (intro, SM01, SM06).

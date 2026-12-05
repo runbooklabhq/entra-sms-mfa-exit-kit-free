@@ -51,7 +51,7 @@ Steps:
 # On Configure, set 'Allow self-service set up' to Yes (the registration campaign in SM04 needs it). In the passkey profile, choose the passkey types you allow (Device-bound, Synced), whether to 'Enforce attestation' and any key restrictions by AAGUID (for example Microsoft Authenticator).
 # Under Enable and Target, include the SMS-Voice-Exit group (or All users) and assign the profile. Pilot with IT staff first: each pilot user registers one passkey in Security info and signs in with it.
 
-Impact: Targeted users can register and sign in with a passkey; they must have completed MFA within the past five minutes before registering. Guests (internal and external) cannot register passkeys yet: Microsoft plans B2B and internal guest support by the end of 2026 (FAQ). Opting in to passkey profiles cannot be undone.
+Impact: Targeted users can register and sign in with a passkey; they must have completed MFA within the past five minutes before registering. Internal guest users can register and sign in with a passkey (generally available, Learn); external (B2B) users cannot register one in your tenant yet: Microsoft plans it for Q1 of calendar year 2027 (FAQ). Opting in to passkey profiles cannot be undone.
 
 Rollback: Remove the group under Passkey (FIDO2) > Enable and Target, or clear a passkey type in the profile. The opt-in to passkey profiles itself cannot be reversed. Learn warns that disabling synced passkeys in a profile, or removing a previously allowed AAGUID, stops affected users signing in with those passkeys: check the registration report first.
 
@@ -72,7 +72,7 @@ Steps:
 # Target the SMS-Voice-Exit group and the Passkey method ('Allow self-service set up' must be Yes in SM03). To stop endless skipping, set State to Enabled and turn on 'Limited number of snoozes'; days allowed to snooze can be 0 to 14.
 # Tell users before the prompt appears (see SM05).
 
-Impact: After an MFA sign-in, targeted users see a passkey setup prompt with 'Skip for now' until their snoozes run out; closing the browser counts as a snooze. Learn lists users who are not prompted, among them guests (for passkeys) and Linux users.
+Impact: After an MFA sign-in, targeted users see a passkey setup prompt with 'Skip for now' until their snoozes run out; closing the browser counts as a snooze. Internal guest users whose credentials are managed in your tenant are prompted for a passkey only if the campaign includes them and they are enabled for Passkey (FIDO2) (SM03); Linux users are not prompted for passkeys (Learn).
 
 Rollback: Set State back to Microsoft managed or Disabled and Save. Users' snooze counts persist across campaign restarts (Learn).
 

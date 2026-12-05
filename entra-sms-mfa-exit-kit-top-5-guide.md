@@ -1,6 +1,6 @@
 # Entra SMS MFA Exit Kit: Top 5
 
-_Version 1.1 (2026-11-16; Microsoft Learn and message center re-read 16 Nov 2026)_
+_Version 1.1.1 (2026-12-05; guest passkey status re-read on Microsoft Learn 5 Dec 2026)_
 
 The five steps to do first before Microsoft retires its SMS and voice MFA. Free. Microsoft-provided SMS and voice authentication retires on 1 February 2027 for all users except Global Administrators and external users (internal guests are in scope), and on 1 July 2027 for Global Administrators and external users (Microsoft Learn, 'Passkeys by default and retirement of Microsoft-provided SMS and voice authentication', and message center post MC1426371 state both dates). The July date applies only while the Global Administrator role is active: users who are only eligible for it (for example in PIM) follow 1 February 2027. After the date, users whose only MFA method is SMS or voice get a blocking prompt to register a passkey. There is no opt-out for enforcement. The Complete kit adds admins and break-glass, guests, SSPR, the telephony-provider decision, the temporary opt-out, helpdesk onboarding and weekly tracking (12 controls).
 
@@ -84,11 +84,11 @@ $c = Get-MgPolicyAuthenticationMethodPolicyAuthenticationMethodConfiguration -Au
 
 **Licence:** Any Entra ID tenant (Learn: all Microsoft Entra ID editions, including Free); permission Policy.Read.AuthenticationMethod for the check · **Effort:** 1 h · **Priority:** Highest · **Sprint 1 - Find**
 
-**Impact:** Targeted users can register and sign in with a passkey; they must have completed MFA within the past five minutes before registering. Guests (internal and external) cannot register passkeys yet: Microsoft plans B2B and internal guest support by the end of 2026 (FAQ). Opting in to passkey profiles cannot be undone.
+**Impact:** Targeted users can register and sign in with a passkey; they must have completed MFA within the past five minutes before registering. Internal guest users can register and sign in with a passkey (generally available, Learn); external (B2B) users cannot register one in your tenant yet: Microsoft plans it for Q1 of calendar year 2027 (FAQ). Opting in to passkey profiles cannot be undone.
 
 **Rollback:** Remove the group under Passkey (FIDO2) > Enable and Target, or clear a passkey type in the profile. The opt-in to passkey profiles itself cannot be reversed. Learn warns that disabling synced passkeys in a profile, or removing a previously allowed AAGUID, stops affected users signing in with those passkeys: check the registration report first.
 
-**Sources:** https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-authentication-passkeys-fido2 · https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement-faq (read 2026-11-16)
+**Sources:** https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-authentication-passkeys-fido2 · https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement-faq (read 2026-12-05)
 
 ## SM04. Run a registration campaign for passkeys aimed at the affected group
 
@@ -109,11 +109,11 @@ $rc = (Get-MgPolicyAuthenticationMethodPolicy).RegistrationEnforcement.Authentic
 
 **Licence:** Any Entra ID tenant (no licence requirement is stated on the Learn page); permission Policy.Read.AuthenticationMethod for the check · **Effort:** 30 min · **Priority:** High · **Sprint 2 - Move**
 
-**Impact:** After an MFA sign-in, targeted users see a passkey setup prompt with 'Skip for now' until their snoozes run out; closing the browser counts as a snooze. Learn lists users who are not prompted, among them guests (for passkeys) and Linux users.
+**Impact:** After an MFA sign-in, targeted users see a passkey setup prompt with 'Skip for now' until their snoozes run out; closing the browser counts as a snooze. Internal guest users whose credentials are managed in your tenant are prompted for a passkey only if the campaign includes them and they are enabled for Passkey (FIDO2) (SM03); Linux users are not prompted for passkeys (Learn).
 
 **Rollback:** Set State back to Microsoft managed or Disabled and Save. Users' snooze counts persist across campaign restarts (Learn).
 
-**Sources:** https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-mfa-registration-campaign · https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement · https://learn.microsoft.com/en-us/graph/api/authenticationmethodspolicy-get?view=graph-rest-1.0 (read 2026-11-16)
+**Sources:** https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-mfa-registration-campaign · https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement · https://learn.microsoft.com/en-us/graph/api/authenticationmethodspolicy-get?view=graph-rest-1.0 (read 2026-12-05)
 
 ## SM05. Tell users in three waves: awareness, action, reminder
 

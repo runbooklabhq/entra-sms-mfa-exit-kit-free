@@ -32,4 +32,4 @@ The user registration report in the portal needs Entra ID P1 or P2; the checks n
 
 Six-step checklist with the dates: https://runbooklabhq.com/guides/entra-sms-voice-mfa-retirement-passkeys/?utm_source=github&utm_medium=readme&utm_campaign=sms-free-repo
 
-MIT licence. Not affiliated with or endorsed by Microsoft. Test changes on a pilot group first; dates come from Microsoft and can change, so re-check the Microsoft Learn page 'Passkeys by default and retirement of Microsoft-provided SMS and voice authentication' (it states both dates) and, for SSPR, message center post MC1536049 before you plan around them. Version 1.1, sources re-read 16 Nov 2026; see CHANGELOG.md.
+MIT licence. Not affiliated with or endorsed by Microsoft. Test changes on a pilot group first; dates come from Microsoft and can change, so re-check the Microsoft Learn page 'Passkeys by default and retirement of Microsoft-provided SMS and voice authentication' (it states both dates) and, for SSPR, message center post MC1536049 before you plan around them. Version 1.1.1, sources re-read 16 Nov 2026 (guest passkey status re-read 5 Dec 2026); see CHANGELOG.md.
